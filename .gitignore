@@ -1,0 +1,24 @@
+# Ignore Python environment and secrets
+.env
+*.pyc
+__pycache__/
+venv/
+.env.*
+
+# Ignore VSCode settings
+.vscode/
+
+# Ignore data and logs
+*.log
+*.sqlite3
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore Jupyter and notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore WordPress plugin build files
+llm_writing_assistant/wordpress_plugin/node_modules/
+llm_writing_assistant/wordpress_plugin/dist/

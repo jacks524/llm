@@ -1,0 +1,210 @@
+/* Styles pour le chatbot LLM Writing Assistant */
+
+.llm-writing-assistant {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f9f9f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.llm-writing-assistant-header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.llm-writing-assistant-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.llm-writing-assistant-modes {
+    display: flex;
+    gap: 5px;
+}
+
+.llm-mode-button {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.llm-mode-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.llm-mode-button.active {
+    background-color: #3498db;
+    border-color: #3498db;
+}
+
+.llm-writing-assistant-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: white;
+}
+
+.llm-message {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+}
+
+.llm-message-user {
+    align-self: flex-end;
+}
+
+.llm-message-assistant {
+    align-self: flex-start;
+}
+
+.llm-message-content {
+    padding: 12px 15px;
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    line-height: 1.5;
+}
+
+.llm-message-user .llm-message-content {
+    background-color: #3498db;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.llm-message-assistant .llm-message-content {
+    background-color: #f1f1f1;
+    color: #333;
+    border-bottom-left-radius: 4px;
+}
+
+.llm-writing-assistant-input {
+    display: flex;
+    padding: 10px;
+    background-color: white;
+    border-top: 1px solid #ddd;
+}
+
+.llm-writing-assistant-input textarea {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    resize: none;
+    height: 60px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.llm-send-button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.llm-send-button:hover {
+    background-color: #2980b9;
+}
+
+.llm-send-button:disabled {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+}
+
+/* Styles pour les messages de chargement */
+.llm-message-loading {
+    display: flex;
+    gap: 5px;
+    padding: 10px;
+}
+
+.llm-loading-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #95a5a6;
+    border-radius: 50%;
+    animation: llm-loading 1.4s infinite ease-in-out both;
+}
+
+.llm-loading-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.llm-loading-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes llm-loading {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* Styles pour les éléments de liste et les liens dans les messages */
+.llm-message-content ul, 
+.llm-message-content ol {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.llm-message-content a {
+    color: #3498db;
+    text-decoration: underline;
+}
+
+.llm-message-content p {
+    margin: 0 0 10px 0;
+}
+
+.llm-message-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Styles responsifs */
+@media (max-width: 768px) {
+    .llm-writing-assistant-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .llm-writing-assistant-modes {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .llm-mode-button {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .llm-message {
+        max-width: 90%;
+    }
+}
